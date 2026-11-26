@@ -55,14 +55,31 @@ The dashboard lives in `web/static/` (see [`web/DASHBOARD.md`](web/DASHBOARD.md)
 and map still use demo data. If the API has no readings yet, or you open
 `index.html` straight from disk, the sensor cards fall back to demo data too.
 
-## Run at boot
+## Set up on the Pi Zero W
+
+On the Pi (Raspberry Pi OS, with the RFM9x wired as above):
 
 ```bash
-sudo cp web/weather-web.service receiver/weather-receiver.service /etc/systemd/system/
-sudo systemctl enable --now weather-web weather-receiver
+git clone -b initial-layout https://github.com/zgonnsen/Weather-Station.git
+cd Weather-Station
+./setup_pi.sh             # add --web-only if no radio is attached
+sudo reboot               # only needed the first time, if SPI was off
 ```
 
-The unit files assume the repo is at `/home/pi/Weather-Station` and the user is `pi`.
+`setup_pi.sh` installs the packages, turns on SPI, and installs two services that start at boot:
+`weather-web` (the website on port 5000) and `weather-receiver` (radio to website).
+Then open `http://<pi-hostname>.local:5000` from any computer on your network.
+
+Stop any copy of `rainmanweather.py` you have running first: only one program can use the radio.
+
+Useful commands:
+
+```bash
+journalctl -u weather-receiver -f      # watch packets arrive
+journalctl -u weather-web -f           # website log
+sudo systemctl restart weather-web weather-receiver
+git pull && ./setup_pi.sh              # update
+```
 
 ## Tests
 
