@@ -67,7 +67,7 @@ def create_app(db_path=DB_PATH):
     with app.app_context():
         db().executescript(SCHEMA)
 
-    @app.post("/api/readings")
+    @app.route("/api/readings", methods=["POST"])
     def add_reading():
         data = request.get_json(silent=True)
         if not isinstance(data, dict):
@@ -82,7 +82,7 @@ def create_app(db_path=DB_PATH):
         db().commit()
         return jsonify(ok=True), 201
 
-    @app.get("/api/readings")
+    @app.route("/api/readings")
     def list_readings():
         try:
             hours = min(max(float(request.args.get("hours", 24)), 0), 720)
@@ -94,12 +94,12 @@ def create_app(db_path=DB_PATH):
         ).fetchall()
         return jsonify([dict(r) for r in rows])
 
-    @app.get("/api/latest")
+    @app.route("/api/latest")
     def latest():
         row = db().execute("SELECT * FROM readings ORDER BY received_at DESC LIMIT 1").fetchone()
         return jsonify(dict(row) if row else None)
 
-    @app.get("/api/history")
+    @app.route("/api/history")
     def history():
         try:
             hours = min(max(float(request.args.get("hours", 48)), 0), 720)
@@ -123,7 +123,7 @@ def create_app(db_path=DB_PATH):
         ).fetchall()
         return jsonify([dict(r) for r in rows])
 
-    @app.get("/")
+    @app.route("/")
     def index():
         return app.send_static_file("index.html")
 
