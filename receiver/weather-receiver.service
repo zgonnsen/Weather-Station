@@ -1,0 +1,14 @@
+[Unit]
+Description=Rainman LoRa weather receiver
+After=network-online.target weather-web.service
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/Weather-Station/receiver
+ExecStart=/usr/bin/python3 receiver_service.py --url http://localhost:5000/api/readings
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
