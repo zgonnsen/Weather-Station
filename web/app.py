@@ -8,13 +8,16 @@ API:
     POST /api/readings        JSON reading from receiver_service.py
     GET  /api/readings?hours=24   readings from the last N hours (max 720)
     GET  /api/latest          most recent reading
+    GET  /api/history?hours=48&bucket=600
+                              readings averaged into time buckets (seconds), for charts
+    GET  /                    the dashboard in static/
 """
 
 import os
 import sqlite3
 import time
 
-from flask import Flask, g, jsonify, render_template, request
+from flask import Flask, g, jsonify, request
 
 DB_PATH = os.environ.get("WEATHER_DB", os.path.join(os.path.dirname(__file__), "weather.db"))
 
@@ -45,7 +48,8 @@ CREATE INDEX IF NOT EXISTS idx_readings_time ON readings(received_at);
 
 
 def create_app(db_path=DB_PATH):
-    app = Flask(__name__)
+    # Serve the dashboard files from static/ at the site root (styles.css, js/...).
+    app = Flask(__name__, static_folder="static", static_url_path="")
     app.config["DB_PATH"] = db_path
 
     def db():
@@ -95,9 +99,33 @@ def create_app(db_path=DB_PATH):
         row = db().execute("SELECT * FROM readings ORDER BY received_at DESC LIMIT 1").fetchone()
         return jsonify(dict(row) if row else None)
 
+    @app.get("/api/history")
+    def history():
+        try:
+            hours = min(max(float(request.args.get("hours", 48)), 0), 720)
+            bucket = min(max(int(request.args.get("bucket", 600)), 16), 86400)
+        except ValueError:
+            return jsonify(error="hours and bucket must be numbers"), 400
+        since = time.time() - hours * 3600
+        rows = db().execute(
+            """
+            SELECT CAST(received_at / :b AS INTEGER) * :b AS t,
+                   AVG(temperature) AS temperature,
+                   AVG(humidity) AS humidity,
+                   AVG(wind_avg_mph) AS wind_avg_mph,
+                   MAX(wind_gust_mph) AS wind_gust_mph,
+                   MAX(rain_in) AS rain_in,
+                   COUNT(*) AS n
+            FROM readings WHERE received_at >= :since
+            GROUP BY t ORDER BY t
+            """,
+            {"b": bucket, "since": since},
+        ).fetchall()
+        return jsonify([dict(r) for r in rows])
+
     @app.get("/")
     def index():
-        return render_template("index.html")
+        return app.send_static_file("index.html")
 
     return app
 

@@ -17,7 +17,7 @@ ported from an ESP32 to a Raspberry Pi Zero W.
 |---|---|---|
 | [`sensor/`](sensor/) | Raspberry Pi Pico | Reads a custom sensor and injects its signal into the station transmitter. |
 | [`receiver/`](receiver/) | Raspberry Pi Zero W + RFM9x 900 MHz | Receives and decodes the station's LoRa packets, then sends them to the web app. |
-| [`web/`](web/) | Pi Zero W (or any machine) | Stores readings in SQLite and serves a dashboard page. |
+| [`web/`](web/) | Pi Zero W (or any machine) | Stores readings in SQLite and serves the dashboard (forecast, Windy map, temperature, wind, rain, tide, station status). |
 
 ## Radio settings
 
@@ -49,6 +49,12 @@ python3 app.py                   # http://<pi-address>:5000
 
 Set `WEATHER_DB` to choose where the SQLite file lives (default `web/weather.db`).
 
+The dashboard lives in `web/static/` (see [`web/DASHBOARD.md`](web/DASHBOARD.md)).
+`js/live-data.js` loads the latest reading and 48 hours of 10-minute averages from
+`/api/latest` and `/api/history`, and the page reloads every 5 minutes. The forecast
+and map still use demo data. If the API has no readings yet, or you open
+`index.html` straight from disk, the sensor cards fall back to demo data too.
+
 ## Run at boot
 
 ```bash
@@ -71,3 +77,4 @@ python3 -m pytest
   stations usually report °C in this format. Check it against a thermometer.
 - Light and UV are stored as raw values. Their scale factors are not confirmed yet.
 - The last byte is likely a checksum, but it is not validated yet.
+- The station only sends a low-battery flag, so the dashboard's battery shows 100% or 0%.

@@ -44,3 +44,20 @@ def test_empty_db_and_index(tmp_path):
     c = client(tmp_path)
     assert c.get("/api/latest").get_json() is None
     assert c.get("/").status_code == 200
+
+
+def test_history_buckets(tmp_path):
+    c = client(tmp_path)
+    now = time.time()
+    for i, temp in enumerate([10.0, 20.0, 30.0]):
+        c.post("/api/readings", json={"temperature": temp, "wind_gust_mph": i, "received_at": now - i})
+    rows = c.get("/api/history?hours=1&bucket=3600").get_json()
+    assert sum(r["n"] for r in rows) == 3
+    assert c.get("/api/history?bucket=x").status_code == 400
+
+
+def test_serves_dashboard_assets(tmp_path):
+    c = client(tmp_path)
+    assert b"live-data.js" in c.get("/").data
+    assert c.get("/js/live-data.js").status_code == 200
+    assert c.get("/styles.css").status_code == 200
