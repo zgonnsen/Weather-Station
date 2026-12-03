@@ -29,11 +29,13 @@ decodes sniffed I2C traffic and models the station's math.
 
 ## Wiring
 
+![Pico wiring diagram](wiring.svg)
+
 | Pico pin | Goes to |
 |---|---|
-| GP4 (I2C0 SDA), GP5 (I2C0 SCL) | The Rainman board's Si1133 SDA/SCL (the Pico answers at 0x55) |
-| GP2 (I2C1 SDA), GP3 (I2C1 SCL) | The real Si1133 (0x55) and the VL53L1CX (0x29) |
-| GP15 | DS18B20 data, with a 4.7 kΩ pull-up to 3.3 V |
+| GP4 (I2C0 SDA), GP5 (I2C0 SCL) | The Rainman board's Si1133 SDA (purple wire) and SCL (grey wire); the Pico answers at 0x55 |
+| GP2 (I2C1 SDA), GP3 (I2C1 SCL) | The real Si1133 (0x55; its purple/grey wires) and the VL53L1CX (0x29) |
+| GP15 | DS18B20 data (yellow wire), with a 4.7 kΩ pull-up to 3.3 V; red to 3V3 OUT, blue to GND |
 | GND | Rainman ground, sensor grounds |
 
 The real Si1133 has to come off the Rainman's bus, since the Pico now uses its

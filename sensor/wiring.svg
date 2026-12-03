@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="950" viewBox="0 0 1480 950" font-family="Helvetica, Arial, sans-serif">
+<rect width="1480" height="950" fill="#ffffff"/>
+<text x="40" y="50" font-size="26" font-weight="bold" fill="#111">Pico water sensor injector: wiring</text>
+<text x="40" y="78" font-size="15" fill="#555">Pins match sensor/src/config.h. Lines are drawn in the real wire colors where known. Lines that cross without a dot are not connected.</text>
+<rect x="40" y="220" width="260" height="310" rx="10" fill="#fff6e8" stroke="#444" stroke-width="2"/>
+<text x="170.0" y="248" font-size="18" font-weight="bold" text-anchor="middle" fill="#111">Rainman FT020T board</text>
+<text x="170.0" y="268" font-size="13" text-anchor="middle" fill="#555">at the Si1133 footprint</text>
+<text x="170.0" y="285" font-size="13" text-anchor="middle" fill="#555">(real Si1133 removed)</text>
+<rect x="470" y="150" width="350" height="520" rx="10" fill="#eef7ee" stroke="#444" stroke-width="2"/>
+<text x="645.0" y="178" font-size="18" font-weight="bold" text-anchor="middle" fill="#111">Raspberry Pi Pico</text>
+<text x="645.0" y="198" font-size="13" text-anchor="middle" fill="#555">RP2040</text>
+<rect x="1130" y="130" width="310" height="160" rx="10" fill="#f4f6f8" stroke="#444" stroke-width="2"/>
+<text x="1335" y="158" font-size="18" font-weight="bold" text-anchor="middle" fill="#111">Si1133 light/UV</text>
+<text x="1335" y="178" font-size="13" text-anchor="middle" fill="#555">address 0x55</text>
+<rect x="1130" y="320" width="310" height="160" rx="10" fill="#f4f6f8" stroke="#444" stroke-width="2"/>
+<text x="1335" y="348" font-size="18" font-weight="bold" text-anchor="middle" fill="#111">VL53L1CX distance</text>
+<text x="1335" y="368" font-size="13" text-anchor="middle" fill="#555">breakout, address 0x29</text>
+<text x="1335" y="385" font-size="13" text-anchor="middle" fill="#555">XSHUT, GPIO1: leave open</text>
+<rect x="1130" y="520" width="310" height="150" rx="10" fill="#f4f6f8" stroke="#444" stroke-width="2"/>
+<text x="1335" y="548" font-size="18" font-weight="bold" text-anchor="middle" fill="#111">DS18B20 water temp</text>
+<text x="1335" y="568" font-size="13" text-anchor="middle" fill="#555">waterproof probe</text>
+<polyline points="300,340 470,340" fill="none" stroke="#7b3fbf" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="300,400 470,400" fill="none" stroke="#8a8f98" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="300,460 470,460" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="820,200 880,200" fill="none" stroke="#d62728" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="820,260 920,260" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="820,340 960,340" fill="none" stroke="#0f9aa8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="820,400 1000,400" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="820,480 1040,480" fill="none" stroke="#e0b000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="880,165 1130,165" fill="none" stroke="#d62728" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="920,195 1130,195" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="960,225 1130,225" fill="none" stroke="#7b3fbf" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1000,255 1130,255" fill="none" stroke="#8a8f98" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="880,375 1130,375" fill="none" stroke="#d62728" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="920,405 1130,405" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="960,435 1130,435" fill="none" stroke="#0f9aa8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1000,465 1130,465" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="880,575 1130,575" fill="none" stroke="#d62728" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1040,605 1130,605" fill="none" stroke="#e0b000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="920,635 1130,635" fill="none" stroke="#1f6fd1" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="880,165 880,575" fill="none" stroke="#d62728" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="920,195 920,635" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="960,225 960,435" fill="none" stroke="#0f9aa8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1000,255 1000,465" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1040,480 1040,605" fill="none" stroke="#e0b000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="880" cy="165" r="6" fill="#d62728"/>
+<circle cx="1130" cy="165" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="1142" y="170" font-size="14" fill="#111">VIN (red wire)</text>
+<circle cx="920" cy="195" r="6" fill="#222"/>
+<circle cx="1130" cy="195" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="1142" y="200" font-size="14" fill="#111">GND (black wire)</text>
+<circle cx="960" cy="225" r="6" fill="#0f9aa8"/>
+<circle cx="1130" cy="225" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="1142" y="230" font-size="14" fill="#111">SDA (purple wire)</text>
+<circle cx="1000" cy="255" r="6" fill="#e8590c"/>
+<circle cx="1130" cy="255" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="1142" y="260" font-size="14" fill="#111">SCL (grey wire)</text>
+<circle cx="880" cy="375" r="6" fill="#d62728"/>
+<circle cx="1130" cy="375" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="1142" y="380" font-size="14" fill="#111">VIN</text>
+<circle cx="920" cy="405" r="6" fill="#222"/>
+<circle cx="1130" cy="405" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="1142" y="410" font-size="14" fill="#111">GND</text>
+<circle cx="960" cy="435" r="6" fill="#0f9aa8"/>
+<circle cx="1130" cy="435" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="1142" y="440" font-size="14" fill="#111">SDA</text>
+<circle cx="1000" cy="465" r="6" fill="#e8590c"/>
+<circle cx="1130" cy="465" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="1142" y="470" font-size="14" fill="#111">SCL</text>
+<circle cx="880" cy="575" r="6" fill="#d62728"/>
+<circle cx="1130" cy="575" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="1142" y="580" font-size="14" fill="#111">VCC (red wire)</text>
+<circle cx="1040" cy="605" r="6" fill="#e0b000"/>
+<circle cx="1130" cy="605" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="1142" y="610" font-size="14" fill="#111">DQ (yellow wire)</text>
+<circle cx="920" cy="635" r="6" fill="#222"/>
+<circle cx="1130" cy="635" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="1142" y="640" font-size="14" fill="#111">GND (blue wire)</text>
+<circle cx="880" cy="200" r="6" fill="#d62728"/>
+<circle cx="820" cy="200" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="808" y="205" font-size="14" text-anchor="end" fill="#111">3V3 OUT · pin 36</text>
+<circle cx="920" cy="260" r="6" fill="#222"/>
+<circle cx="820" cy="260" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="808" y="265" font-size="14" text-anchor="end" fill="#111">GND · pin 38</text>
+<circle cx="960" cy="340" r="6" fill="#0f9aa8"/>
+<circle cx="820" cy="340" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="808" y="345" font-size="14" text-anchor="end" fill="#111">(I2C1 SDA) GP2 · pin 4</text>
+<circle cx="1000" cy="400" r="6" fill="#e8590c"/>
+<circle cx="820" cy="400" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="808" y="405" font-size="14" text-anchor="end" fill="#111">(I2C1 SCL) GP3 · pin 5</text>
+<circle cx="1040" cy="480" r="6" fill="#e0b000"/>
+<circle cx="820" cy="480" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="808" y="485" font-size="14" text-anchor="end" fill="#111">(1-Wire) GP15 · pin 20</text>
+<circle cx="300" cy="340" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="288" y="345" font-size="14" text-anchor="end" fill="#111">SDA (purple wire)</text>
+<circle cx="470" cy="340" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="482" y="345" font-size="14" fill="#111">GP4 · pin 6 (I2C0 SDA)</text>
+<circle cx="300" cy="400" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="288" y="405" font-size="14" text-anchor="end" fill="#111">SCL (grey wire)</text>
+<circle cx="470" cy="400" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="482" y="405" font-size="14" fill="#111">GP5 · pin 7 (I2C0 SCL)</text>
+<circle cx="300" cy="460" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="288" y="465" font-size="14" text-anchor="end" fill="#111">GND</text>
+<circle cx="470" cy="460" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="482" y="465" font-size="14" fill="#111">GND · pin 8</text>
+<text x="385" y="325" font-size="13" text-anchor="middle" fill="#555">station I2C bus</text>
+<circle cx="1095" cy="575" r="6" fill="#d62728"/>
+<circle cx="1095" cy="605" r="6" fill="#e0b000"/>
+<rect x="1087" y="580" width="16" height="20" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="1034" y="596" font-size="13" text-anchor="end" fill="#111">4.7 kΩ</text>
+<circle cx="645" cy="670" r="5" fill="#fff" stroke="#444" stroke-width="2"/>
+<text x="657" y="675" font-size="14" fill="#111"></text>
+<text x="645" y="695" font-size="14" text-anchor="middle" fill="#111">Power: USB, or 1.8 to 5.5 V into VSYS · pin 39</text>
+<rect x="40" y="750" width="1400" height="168" rx="10" fill="#fff4f4" stroke="#d62728" stroke-width="2"/>
+<text x="60" y="782" font-size="14.5" fill="#222">• <tspan font-weight="bold">3.3 V only:</tspan> measure the Rainman's purple (SDA) and grey (SCL) wires with a meter first. The Pico's pins are not 5 V tolerant; if the bus is above 3.3 V, use a level shifter.</text>
+<text x="60" y="810" font-size="14.5" fill="#222">• Connect Pico GND to Rainman GND. Don't connect the Rainman's supply to the Pico's 3V3 pin. The Rainman's own pull-ups stay on its SDA/SCL.</text>
+<text x="60" y="838" font-size="14.5" fill="#222">• Most Si1133 and VL53L1CX breakouts already have SDA/SCL pull-ups. If neither board has them, add 4.7 kΩ from GP2 and GP3 to 3V3 OUT.</text>
+<text x="60" y="866" font-size="14.5" fill="#222">• <tspan font-weight="bold">Don't mix up the two purple/grey pairs:</tspan> the Rainman's go to GP4/GP5, the Si1133's go to GP2/GP3. Teal/orange are suggested colors for the new GP2/GP3 bus wires.</text>
+<text x="60" y="894" font-size="14.5" fill="#222">• Power the sensors from 3V3 OUT (pin 36), not VBUS or VSYS.</text>
+<polyline points="40,118 68,118" fill="none" stroke="#7b3fbf" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="74" y="123" font-size="14" fill="#111">SDA (Rainman, Si1133)</text>
+<polyline points="250,118 278,118" fill="none" stroke="#8a8f98" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="284" y="123" font-size="14" fill="#111">SCL (Rainman, Si1133)</text>
+<polyline points="460,118 488,118" fill="none" stroke="#0f9aa8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="494" y="123" font-size="14" fill="#111">I2C1 SDA</text>
+<polyline points="580,118 608,118" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="614" y="123" font-size="14" fill="#111">I2C1 SCL</text>
+<polyline points="700,118 728,118" fill="none" stroke="#e0b000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="734" y="123" font-size="14" fill="#111">DS18B20 DQ</text>
+<polyline points="840,118 868,118" fill="none" stroke="#d62728" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="874" y="123" font-size="14" fill="#111">3.3 V / VCC</text>
+<polyline points="970,118 998,118" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1004" y="123" font-size="14" fill="#111">GND</text>
+<polyline points="1050,118 1078,118" fill="none" stroke="#1f6fd1" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1084" y="123" font-size="14" fill="#111">DS18B20 GND</text>
+</svg>
