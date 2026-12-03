@@ -19,9 +19,15 @@ Byte layout (nibbles are high nibble first):
     11-12   light, low 16 bits
     13      UV
     14      check byte (not validated yet)
+
+Light and UV come from the station's Si1133 light sensor, which is now the Pico
+in sensor/. The Pico sends one value per packet and uses the UV byte as a tag
+for what the light field holds (see sensor/src/frames.h). decode_frame() turns
+the pair back into a named value.
 """
 
 from dataclasses import asdict, dataclass
+from typing import Optional
 
 PACKET_LENGTH = 15
 MS_TO_MPH = 2.237
@@ -43,6 +49,8 @@ class Reading:
     light: int
     uv: int
     check: int
+    frame: Optional[str] = None
+    frame_value: Optional[float] = None
 
     def to_dict(self):
         return asdict(self)
@@ -71,4 +79,40 @@ def decode(packet: bytes) -> Reading:
         light=((p[8] >> 4) & 0x03) << 16 | (p[11] << 8) | p[12],
         uv=p[13],
         check=p[14],
+        **_frame_fields(((p[8] >> 4) & 0x03) << 16 | (p[11] << 8) | p[12], p[13]),
     )
+
+
+# Pico frames: UV byte tag -> name. Keep in sync with sensor/src/frames.h.
+FRAME_TAGS = {30: "lux", 50: "uv_index", 70: "water_temp_c", 90: "water_distance_mm"}
+FRAME_TAG_TOLERANCE = 4
+FRAME_NO_DATA = 70000
+
+
+def decode_frame(light, uv):
+    """Return (name, value) for a Pico frame, or None if the UV byte is not a tag.
+
+    value is None when the Pico reported the sensor missing or failing.
+    """
+    tag = min(FRAME_TAGS, key=lambda t: abs(t - uv))
+    if abs(tag - uv) > FRAME_TAG_TOLERANCE:
+        return None
+    name = FRAME_TAGS[tag]
+    if light >= FRAME_NO_DATA:
+        return name, None
+    if name == "lux":
+        value = light if light <= 20000 else 20000 + (light - 20000) * 4
+    elif name == "uv_index":
+        value = round(light / 100, 2)
+    elif name == "water_temp_c":
+        value = round(light / 100 - 10, 2)
+    else:
+        value = light
+    return name, value
+
+
+def _frame_fields(light, uv):
+    frame = decode_frame(light, uv)
+    if frame is None:
+        return {}
+    return {"frame": frame[0], "frame_value": frame[1]}

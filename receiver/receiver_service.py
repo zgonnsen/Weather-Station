@@ -14,7 +14,7 @@ import os
 import time
 import urllib.request
 
-from decoder import PACKET_LENGTH, decode
+from decoder import FRAME_TAGS, PACKET_LENGTH, decode
 
 FREQUENCY_MHZ = 915.8
 BANDWIDTH_HZ = 500000
@@ -73,6 +73,30 @@ class Outbox:
             os.remove(self.path)
 
 
+class FrameTracker:
+    """Keep the latest value of each Pico frame, so every reading carries all four.
+
+    Each packet holds only one of them, so the others are filled in from earlier
+    packets. Values older than max_age seconds are dropped (sent as None).
+    """
+
+    def __init__(self, max_age=600):
+        self.max_age = max_age
+        self.latest = {}  # name -> (value, time)
+
+    def apply(self, payload, now):
+        name = payload.get("frame")
+        if name:
+            self.latest[name] = (payload.get("frame_value"), now)
+        for name in FRAME_TAGS.values():
+            value, seen = self.latest.get(name, (None, None))
+            payload[name] = value if seen is not None and now - seen <= self.max_age else None
+        return payload
+
+
+frames = FrameTracker()
+
+
 def handle_packet(packet, rssi, url, outbox):
     if len(packet) != PACKET_LENGTH:
         log.info("ignored %d-byte packet %s", len(packet), bytes(packet).hex())
@@ -80,6 +104,7 @@ def handle_packet(packet, rssi, url, outbox):
     payload = decode(packet).to_dict()
     payload["rssi"] = rssi
     payload["received_at"] = time.time()
+    frames.apply(payload, payload["received_at"])
     try:
         outbox.flush(url)
         post(url, payload)

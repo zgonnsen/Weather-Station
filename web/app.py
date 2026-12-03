@@ -24,7 +24,16 @@ DB_PATH = os.environ.get("WEATHER_DB", os.path.join(os.path.dirname(__file__), "
 FIELDS = [
     "station_id", "low_battery", "wind_avg_mph", "wind_gust_mph", "wind_direction_deg",
     "rain_in", "temperature", "humidity", "light", "uv", "rssi", "raw_hex",
+    "lux", "uv_index", "water_temp_c", "water_distance_mm",
 ]
+
+# Columns added after the first release; created on start-up if missing.
+ADDED_COLUMNS = {
+    "lux": "REAL",
+    "uv_index": "REAL",
+    "water_temp_c": "REAL",
+    "water_distance_mm": "INTEGER",
+}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS readings (
@@ -41,7 +50,11 @@ CREATE TABLE IF NOT EXISTS readings (
     light INTEGER,
     uv INTEGER,
     rssi INTEGER,
-    raw_hex TEXT
+    raw_hex TEXT,
+    lux REAL,
+    uv_index REAL,
+    water_temp_c REAL,
+    water_distance_mm INTEGER
 );
 CREATE INDEX IF NOT EXISTS idx_readings_time ON readings(received_at);
 """
@@ -66,6 +79,11 @@ def create_app(db_path=DB_PATH):
 
     with app.app_context():
         db().executescript(SCHEMA)
+        have = {row["name"] for row in db().execute("PRAGMA table_info(readings)")}
+        for column, kind in ADDED_COLUMNS.items():
+            if column not in have:
+                db().execute(f"ALTER TABLE readings ADD COLUMN {column} {kind}")
+        db().commit()
 
     @app.route("/api/readings", methods=["POST"])
     def add_reading():
@@ -115,6 +133,10 @@ def create_app(db_path=DB_PATH):
                    AVG(wind_avg_mph) AS wind_avg_mph,
                    MAX(wind_gust_mph) AS wind_gust_mph,
                    MAX(rain_in) AS rain_in,
+                   AVG(lux) AS lux,
+                   AVG(uv_index) AS uv_index,
+                   AVG(water_temp_c) AS water_temp_c,
+                   AVG(water_distance_mm) AS water_distance_mm,
                    COUNT(*) AS n
             FROM readings WHERE received_at >= :since
             GROUP BY t ORDER BY t
