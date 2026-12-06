@@ -7,15 +7,15 @@ The receiver is based on the
 ported from an ESP32 to a Raspberry Pi Zero W.
 
 ```
- custom sensor ──► Pico ──► Rainman transmitter ──LoRa 915.8 MHz──► Pi Zero W + RFM9x ──HTTP──► web app + SQLite
-   (sensor/)                                                         (receiver/)                 (web/)
+ water + light sensors ──► Pico ──► Rainman transmitter ──LoRa 915.8 MHz──► Pi Zero W + RFM9x ──HTTP──► web app + SQLite
+                           (sensor/)                                                 (receiver/)                 (web/)
 ```
 
 ## Sections
 
 | Folder | Runs on | What it does |
 |---|---|---|
-| [`sensor/`](sensor/) | Raspberry Pi Pico | Reads a custom sensor and injects its signal into the station transmitter. |
+| [`sensor/`](sensor/) | Raspberry Pi Pico | Stands in for the station's Si1133 light sensor and sends water temperature (DS18B20), water level (VL53L1CX), lux and UV through the station's light and UV fields. |
 | [`receiver/`](receiver/) | Raspberry Pi Zero W + RFM9x 900 MHz | Receives and decodes the station's LoRa packets, then sends them to the web app. |
 | [`web/`](web/) | Pi Zero W (or any machine) | Stores readings in SQLite and serves the dashboard (forecast, Windy map, temperature, wind, rain, tide, station status). |
 
