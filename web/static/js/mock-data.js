@@ -67,6 +67,17 @@
     return out;
   }
 
+  // Two days of a sun-shaped curve (zero at night) scaled to `peak`.
+  function daylight(points, peak) {
+    var rand = rng(5);
+    var out = [];
+    for (var i = 0; i < points; i++) {
+      var sun = Math.sin((i / points) * Math.PI * 4 - 0.6);
+      out.push(sun > 0 ? peak * Math.pow(sun, 1.5) * (0.85 + rand() * 0.15) : 0);
+    }
+    return out;
+  }
+
   window.WeatherData = {
     compass: compass,
     wind: function () {
@@ -107,6 +118,22 @@
         { date: inDays(3), condition: "cloudy",        high: 39, low: 30, windMph: 9,  windDir: "NW" },
         { date: inDays(4), condition: "snow",          high: 31, low: 24, windMph: 12, windDir: "N" }
       ];
+    },
+    // Daylight curve, peaking mid-afternoon.
+    light: function () {
+      var series = daylight(60, 60000);
+      return { lux: 18240, series: series, max: Math.max.apply(null, series), xLabels: HOURS_48 };
+    },
+    uv: function () {
+      var series = daylight(60, 6.5);
+      return { index: 4.2, series: series, max: Math.max.apply(null, series), xLabels: HOURS_48 };
+    },
+    // Water temperature (°F) and the VL53L1CX distance to the water (mm, null if unplugged).
+    water: function () {
+      var rand = rng(3);
+      var temps = [];
+      for (var i = 0; i < 60; i++) temps.push(52 + Math.sin(i / 60 * Math.PI * 4 - 1.5) + (rand() - 0.5) * 0.3);
+      return { tempF: 52.4, distanceMm: null, tempSeries: temps, distanceSeries: [], xLabels: HOURS_48 };
     },
     // Station health. Replace with a fetch() to your station when it's ready.
     // lastUpdate: when the sensors last reported (ms since epoch)

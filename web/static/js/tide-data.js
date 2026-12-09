@@ -7,7 +7,8 @@
  *   observed:  [{t, v}]            NOAA measured water level (past)
  *   predicted: [{t, v}]            NOAA tide prediction (past and future)
  *   hilo:      [{t, v, type}]      NOAA predicted highs ("H") and lows ("L")
- *   sensor:    [{t, v, temp}]      dedicated sensor readings (past); temp is water °F or null
+ *   sensor:    [{t, v, temp}]      dedicated sensor readings (past); v is feet or null
+ *                                  (temperature only), temp is water °F or null
  *   sensorIsDemo: boolean          true when no sensor URL is configured
  *   errors:    { observed, predicted, hilo, sensor }   message strings
  *   fetchedAt: ms timestamp
@@ -21,6 +22,7 @@
   var NOAA_URL = "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter";
   var HOUR = 3600 * 1000;
   var M_TO_FT = 3.28084;
+  var MM_PER_FT = 304.8;
 
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
 
@@ -115,16 +117,26 @@
       var rawV = item.v !== undefined ? item.v :
                  item.height !== undefined ? item.height :
                  item.value !== undefined ? item.value : item.height_ft;
+      // A downward-looking distance sensor (the station's VL53L1CX) reports the
+      // distance to the water; height = how high the sensor sits - that distance.
+      var dist = parseFloat(item.distance_mm);
+      if (rawV === undefined && isFinite(dist) && isFinite(sensorCfg.mountHeightFt)) {
+        rawV = sensorCfg.mountHeightFt - dist / MM_PER_FT;
+        if (sensorCfg.unit === "m") rawV /= M_TO_FT;
+      }
       var rawW = item.water_temp !== undefined ? item.water_temp :
                  item.water_temperature !== undefined ? item.water_temperature :
+                 item.water_temp_c !== undefined ? item.water_temp_c :
                  item.temp !== undefined ? item.temp : item.temperature;
       var temp = parseFloat(rawW);
       if (isFinite(temp) && sensorCfg.tempUnit === "C") temp = temp * 9 / 5 + 32;
       var t;
       if (typeof rawT === "number") t = rawT < 1e12 ? rawT * 1000 : rawT;
       else t = Date.parse(rawT);
-      return { t: t, v: parseFloat(rawV) * scale + offset, temp: isFinite(temp) ? temp : null };
-    }).filter(function (p) { return isFinite(p.t) && isFinite(p.v); })
+      var v = parseFloat(rawV) * scale + offset;
+      // v is null when only the temperature is known (e.g. level sensor unplugged).
+      return { t: t, v: isFinite(v) ? v : null, temp: isFinite(temp) ? temp : null };
+    }).filter(function (p) { return isFinite(p.t) && (p.v !== null || p.temp !== null); })
       .sort(function (a, b) { return a.t - b.t; });
   }
 

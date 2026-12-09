@@ -26,11 +26,18 @@ window.WeatherConfig = {
     // When fromParam / toParam are set, the card appends them to the URL as
     // ISO timestamps (e.g. ?from=...&to=...) so your server can return just the
     // window being drawn. Set either to null to skip.
+    //
+    // The default reads the weather station's own water sensors from this web
+    // app (/api/water): the DS18B20 water temperature and the VL53L1CX distance
+    // to the water. Items there carry distance_mm instead of a height, so set
+    // mountHeightFt to how high the VL53L1CX sits above MLLW to turn distance
+    // into a water height. Until it is set, only the water temperature shows.
     sensor: {
-      url: null,            // e.g. "http://192.168.1.50:8080/api/tide"
-      label: "Sensor",
+      url: "/api/water",    // null shows demo data
+      label: "Station",
       unit: "ft",           // "ft" or "m" — meters are converted to feet
-      tempUnit: "F",        // "F" or "C" — Celsius is converted to Fahrenheit
+      tempUnit: "C",        // "F" or "C" — Celsius is converted to Fahrenheit
+      mountHeightFt: null,  // VL53L1CX height above MLLW, for distance_mm items
       offsetFt: 0,          // added to every reading to line up with MLLW
       fromParam: "from",
       toParam: "to"

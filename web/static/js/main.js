@@ -4,11 +4,27 @@
   var BLUE = "#4fa8e0";
   var ORANGE = "#ff7a59";
   var PURPLE = "#a979e0";
+  var YELLOW = "#f2c94c";
+  var VIOLET = "#d47be8";
+  var WATER_ORANGE = "#f2a65a";   // same colors the tide card uses for water
+  var TEAL = "#35d0b5";
+  var MM_PER_FT = 304.8;
 
   var REFRESH_MINUTES = 5;  // reload the page to pick up new station readings
 
   WeatherData.load().then(build);
   setTimeout(function () { location.reload(); }, REFRESH_MINUTES * 60 * 1000);
+
+  // "–" for a reading the station hasn't sent (e.g. a sensor not plugged in).
+  function show(v, format) {
+    return v === null || v === undefined || !isFinite(v) ? "–" : (format ? format(v) : v);
+  }
+
+  function thousands(v) { return Math.round(v).toLocaleString(); }
+
+  function uvRisk(i) {
+    return i < 3 ? "Low" : i < 6 ? "Moderate" : i < 8 ? "High" : i < 11 ? "Very high" : "Extreme";
+  }
 
   function build() {
   var grid = document.getElementById("dashboard");
@@ -71,6 +87,64 @@
     series: [{ data: rain.series, color: PURPLE }],
     decimals: 2,
     xLabels: rain.xLabels
+  }));
+
+  // --- Light ---
+  var light = WeatherData.light();
+  grid.appendChild(WeatherCard.create({
+    title: "Light",
+    primaryValue: show(light.lux, thousands),
+    primaryUnit: "lux",
+    primaryLabel: "Brightness",
+    secondaryValue: show(light.max, thousands),
+    secondaryUnit: "lux",
+    secondaryLabel: "24h peak",
+    series: [{ data: light.series, color: YELLOW, decimals: 0 }],
+    xLabels: light.xLabels
+  }));
+
+  // --- UV ---
+  var uv = WeatherData.uv();
+  grid.appendChild(WeatherCard.create({
+    title: "UV",
+    primaryValue: show(uv.index, function (v) { return v.toFixed(1); }),
+    primaryUnit: "",
+    primaryLabel: "UV Index",
+    middleValue: show(uv.index, uvRisk),
+    middleUnit: "",
+    middleLabel: "Risk",
+    secondaryValue: show(uv.max, function (v) { return v.toFixed(1); }),
+    secondaryUnit: "",
+    secondaryLabel: "24h peak",
+    series: [{ data: uv.series, color: VIOLET }],
+    decimals: 1,
+    xLabels: uv.xLabels
+  }));
+
+  // --- Water (temperature + level from the station's water sensors) ---
+  var water = WeatherData.water();
+  var mountFt = WeatherConfig.tide.sensor && WeatherConfig.tide.sensor.mountHeightFt;
+  var hasMount = typeof mountFt === "number" && isFinite(mountFt);
+  // With the sensor's mounting height known, show water height; otherwise the raw distance.
+  var levelFt = function (mm) { return hasMount ? mountFt - mm / MM_PER_FT : mm / MM_PER_FT; };
+  var levelLabel = hasMount ? "Water level" : "Distance to water";
+  var hasLevel = water.distanceMm !== null && water.distanceMm !== undefined;
+  grid.appendChild(WeatherCard.create({
+    title: "Water",
+    primaryValue: show(water.tempF, function (v) { return v.toFixed(1); }),
+    primaryUnit: "°F",
+    primaryLabel: "Water Temperature",
+    secondaryValue: hasLevel ? levelFt(water.distanceMm).toFixed(2) : "–",
+    secondaryUnit: hasLevel ? "ft" : "",
+    secondaryLabel: hasLevel ? levelLabel : levelLabel + " · no sensor",
+    series: [
+      { data: water.tempSeries, color: WATER_ORANGE },
+      { data: water.distanceSeries.map(levelFt), color: TEAL, axis: "right", decimals: 2, suffix: "ft" }
+    ],
+    yMin: "auto",
+    decimals: 1,
+    rightAxis: { yMin: "auto", decimals: 1, suffix: "ft" },
+    xLabels: water.xLabels
   }));
 
   // --- Tide (full width) ---
