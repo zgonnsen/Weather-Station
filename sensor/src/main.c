@@ -143,7 +143,8 @@ int main(void) {
         printf("station: %lu writes, %lu reads, %lu FORCE, %lu PARAM_SET, %lu reset, last frame %u\n",
                (unsigned long)s.writes, (unsigned long)s.reads, (unsigned long)s.forces,
                (unsigned long)s.param_sets, (unsigned long)s.resets, s.last_frame);
-        printf("sensors: Si1133 %s, VL53L1CX %s, DS18B20 %s\n", si1133_found ? "ok" : "NOT FOUND",
+        printf("sensors: Si1133 %s (%s), VL53L1CX %s, DS18B20 %s\n",
+               si1133_found ? "ok" : "NOT FOUND", si1133_host_error(),
                tof_found ? "ok" : "NOT FOUND", temp_found ? "ok" : "NOT FOUND");
         printf("values: lux %lu, uv %lu, water temp %lu, distance %lu (70000 = no data)\n", (unsigned long)values[FRAME_LUX], (unsigned long)values[FRAME_UV],
                (unsigned long)values[FRAME_WATER_TEMP], (unsigned long)values[FRAME_WATER_DIST]);
