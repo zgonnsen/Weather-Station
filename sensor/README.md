@@ -81,3 +81,7 @@ should cycle 30, 50, 70, 90.
 `test/run_tests.sh` builds the encoder on a PC and checks it against the sniffed
 readings, and that every light value 0 to 74,000 and every UV value 0 to 90
 round-trips exactly. The repo's `pytest` run includes it.
+
+`test/temp_sensor/` is a separate Pico program that reads only the DS18B20 and
+prints the temperature over USB serial; the build above also makes
+`build/temp_sensor_test.uf2`. See its README for details.

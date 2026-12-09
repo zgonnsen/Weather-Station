@@ -28,3 +28,16 @@ target_link_libraries(water_sensor_injector
 pico_enable_stdio_usb(water_sensor_injector 1)
 pico_enable_stdio_uart(water_sensor_injector 0)
 pico_add_extra_outputs(water_sensor_injector)
+
+# Temperature sensor test: reads only the DS18B20 and prints it over USB serial.
+# Builds temp_sensor_test.uf2 next to the main firmware.
+add_executable(temp_sensor_test
+    test/temp_sensor/main.c
+    src/ds18b20.c
+)
+target_include_directories(temp_sensor_test PRIVATE src)
+target_compile_options(temp_sensor_test PRIVATE -Wall -Wextra)
+target_link_libraries(temp_sensor_test pico_stdlib)
+pico_enable_stdio_usb(temp_sensor_test 1)
+pico_enable_stdio_uart(temp_sensor_test 0)
+pico_add_extra_outputs(temp_sensor_test)
