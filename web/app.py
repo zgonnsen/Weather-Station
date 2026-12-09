@@ -10,12 +10,16 @@ API:
     GET  /api/latest          most recent reading
     GET  /api/history?hours=48&bucket=600
                               readings averaged into time buckets (seconds), for charts
+    GET  /api/water?from=ISO&to=ISO
+                              water temperature and distance in 5-minute averages,
+                              in the format the tide card's sensor line reads
     GET  /                    the dashboard in static/
 """
 
 import os
 import sqlite3
 import time
+from datetime import datetime
 
 from flask import Flask, g, jsonify, request
 
@@ -142,6 +146,36 @@ def create_app(db_path=DB_PATH):
             GROUP BY t ORDER BY t
             """,
             {"b": bucket, "since": since},
+        ).fetchall()
+        return jsonify([dict(r) for r in rows])
+
+    def epoch(value, default):
+        if not value:
+            return default
+        try:
+            return float(value)
+        except ValueError:
+            return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+
+    @app.route("/api/water")
+    def water():
+        now = time.time()
+        try:
+            end = epoch(request.args.get("to"), now)
+            start = max(epoch(request.args.get("from"), end - 24 * 3600), end - 720 * 3600)
+        except ValueError:
+            return jsonify(error="from and to must be ISO times or epoch seconds"), 400
+        rows = db().execute(
+            """
+            SELECT CAST(received_at / 300 AS INTEGER) * 300 AS t,
+                   AVG(water_temp_c) AS water_temp_c,
+                   AVG(water_distance_mm) AS distance_mm
+            FROM readings
+            WHERE received_at >= ? AND received_at <= ?
+              AND (water_temp_c IS NOT NULL OR water_distance_mm IS NOT NULL)
+            GROUP BY CAST(received_at / 300 AS INTEGER) ORDER BY t
+            """,
+            (start, end),
         ).fetchall()
         return jsonify([dict(r) for r in rows])
 

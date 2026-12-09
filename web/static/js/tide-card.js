@@ -162,8 +162,13 @@
       return [
         { key: "predicted", label: "NOAA predicted", color: COLORS.predicted, points: d.predicted || [], dash: "5 4", width: 1.5, gap: 0 },
         { key: "observed", label: "NOAA measured", color: COLORS.observed, points: d.observed || [], dash: "", width: 2, gap: GAP_MS },
-        { key: "sensor", label: sensorName, color: COLORS.sensor, points: d.sensor || [], dash: "", width: 2, gap: GAP_MS }
+        { key: "sensor", label: sensorName, color: COLORS.sensor, points: sensorHeights(d), dash: "", width: 2, gap: GAP_MS }
       ];
+    }
+
+    // Sensor readings that include a height (some carry only a water temperature).
+    function sensorHeights(d) {
+      return (d.sensor || []).filter(function (p) { return p.v !== null; });
     }
 
     function latestAtOrBefore(points, t) {
@@ -186,7 +191,7 @@
       if (!d) return;
       var now = Date.now();
 
-      var cur = latestAtOrBefore(d.sensor, now);
+      var cur = latestAtOrBefore(sensorHeights(d), now);
       var curColor = COLORS.sensor;
       var curSource = sensorLabel + (d.sensorIsDemo ? " (demo)" : "");
       if (!cur || now - cur.t > 3 * HOUR) {

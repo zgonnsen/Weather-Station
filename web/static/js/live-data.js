@@ -3,7 +3,7 @@
  *
  * Load after mock-data.js and before main.js. WeatherData.load() fetches the
  * latest reading and 48 hours of history from the web app's API, then swaps
- * the wind, temperature, rain and status functions for real ones. Forecast and
+ * the wind, temperature, rain, light, UV, water and status functions for real ones. Forecast and
  * map stay on the mock data (they come from other sources).
  *
  * If the API can't be reached or has no readings yet (for example when you
@@ -67,6 +67,21 @@
     return series[series.length - 1] - start;
   }
 
+  // Rounded value, or null when the station hasn't reported it (sensor missing).
+  function num(v, d) {
+    return v === null || v === undefined ? null : round(v, d);
+  }
+
+  // Highest value over the last `hours` of the history, or null.
+  function seriesMax(rows, key, hours) {
+    var since = Date.now() / 1000 - hours * 3600;
+    var best = null;
+    rows.forEach(function (r) {
+      if (r.t >= since && r[key] !== null && (best === null || r[key] > best)) best = r[key];
+    });
+    return best;
+  }
+
   function useLive(latest, rows) {
     var labels = xLabels(rows);
     var rain = rainSince(rows);
@@ -100,6 +115,31 @@
           rate: round(rainOver(rain, 1), 2),     // inches in the last hour
           total: round(rainOver(rain, 24), 2),   // inches in the last 24 hours
           series: rain,
+          xLabels: labels
+        };
+      },
+      light: function () {
+        return {
+          lux: num(latest.lux, 0),
+          series: pick("lux"),
+          max: seriesMax(rows, "lux", 24),
+          xLabels: labels
+        };
+      },
+      uv: function () {
+        return {
+          index: num(latest.uv_index, 1),
+          series: pick("uv_index"),
+          max: seriesMax(rows, "uv_index", 24),
+          xLabels: labels
+        };
+      },
+      water: function () {
+        return {
+          tempF: latest.water_temp_c === null ? null : round(latest.water_temp_c * 9 / 5 + 32, 1),
+          distanceMm: latest.water_distance_mm,
+          tempSeries: pick("water_temp_c").map(function (c) { return c * 9 / 5 + 32; }),
+          distanceSeries: pick("water_distance_mm"),
           xLabels: labels
         };
       },
