@@ -15,6 +15,8 @@ typedef struct {
     uint32_t forces;      // FORCE commands seen (one per LoRa packet)
     uint32_t param_sets;  // PARAM_SET commands seen
     uint32_t resets;      // RESET_SW commands seen
+    uint32_t writes;      // register bytes written by the station
+    uint32_t reads;       // register bytes read by the station
     uint8_t last_frame;   // frame index sent on the last FORCE
 } si1133_emulator_stats_t;
 

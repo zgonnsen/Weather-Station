@@ -31,6 +31,8 @@
 #define REG_HOSTOUT0 0x13
 #define NUM_REGS 0x2D
 
+#define RSP0_SLEEP 0x20
+
 #define CMD_RESET_CMD_CTR 0x00
 #define CMD_RESET_SW 0x01
 #define CMD_FORCE 0x11
@@ -60,7 +62,10 @@ static void power_on_state(void) {
     regs[REG_PART_ID] = 0x33;
     regs[REG_HW_ID] = 0x00;
     regs[REG_REV_ID] = 0x11;
-    regs[REG_RESPONSE0] = 0x0F;  // counter reads 0b1111 after reset
+    // Bits 7:5 are the chip state (RUNNING / SUSPEND / SLEEP). The Silicon Labs
+    // driver in the station waits for SLEEP (bit 5) before every command, so
+    // it must stay set. Counter reads 0b1111 after reset.
+    regs[REG_RESPONSE0] = RSP0_SLEEP | 0x0F;
     set_int(false);
 }
 
@@ -101,12 +106,14 @@ static void run_command(uint8_t cmd) {
 }
 
 static void write_reg(uint8_t reg, uint8_t value) {
+    stats.writes++;
     if (reg >= NUM_REGS) return;
     regs[reg] = value;
     if (reg == REG_COMMAND) run_command(value);
 }
 
 static uint8_t read_reg(uint8_t reg) {
+    stats.reads++;
     if (reg >= NUM_REGS) return 0;
     uint8_t v = regs[reg];
     if (reg == REG_IRQ_STATUS) {
