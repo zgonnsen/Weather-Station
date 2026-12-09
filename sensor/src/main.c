@@ -26,6 +26,23 @@ static const uint8_t TAGS[FRAME_COUNT] = {FRAME_TAG_LUX, FRAME_TAG_UV, FRAME_TAG
 static volatile uint32_t values[FRAME_COUNT] = {FRAME_NO_DATA, FRAME_NO_DATA, FRAME_NO_DATA,
                                                 FRAME_NO_DATA};
 
+// Sensor health, for the status line.
+static volatile bool si1133_found, tof_found, temp_found;
+
+// Print every address that answers on the sensor bus (I2C1).
+static void scan_sensor_bus(void) {
+    printf("I2C1 scan (GP%d SDA, GP%d SCL):", SENSOR_SDA_PIN, SENSOR_SCL_PIN);
+    int found = 0;
+    for (uint8_t addr = 0x08; addr < 0x78; addr++) {
+        uint8_t b;
+        if (i2c_read_timeout_us(SENSOR_I2C, addr, &b, 1, false, 2000) >= 0) {
+            printf(" 0x%02X", addr);
+            found++;
+        }
+    }
+    printf(found ? "  (want 0x55 Si1133, 0x29 VL53L1CX)\n" : " nothing answered: check wiring, power and pull-ups\n");
+}
+
 static void publish(int frame, uint32_t value) {
     uint8_t hostout[12];
     frame_build(TAGS[frame], value, hostout);
@@ -57,8 +74,11 @@ static void core1_main(void) {
         // Sensors that failed to start are retried every 10 s, so a loose
         // connector recovers without a reboot.
         if (time_reached(retry_at)) {
+            if (!light_ok || !tof_ok) scan_sensor_bus();
             if (!light_ok) light_ok = si1133_host_init();
             if (!tof_ok) tof_ok = vl53l1x_init();
+            si1133_found = light_ok;
+            tof_found = tof_ok;
             retry_at = make_timeout_time_ms(10000);
         }
 
@@ -72,6 +92,7 @@ static void core1_main(void) {
             publish(FRAME_UV, frame_uvi_to_value(si1133_true_uvi(&ch)));
         } else {
             light_ok = false;
+            si1133_found = false;
             publish(FRAME_LUX, FRAME_NO_DATA);
             publish(FRAME_UV, FRAME_NO_DATA);
         }
@@ -99,6 +120,7 @@ static void core1_main(void) {
         }
 
         double celsius;
+        temp_found = temp_started;
         if (temp_started && ds18b20_read_celsius(&celsius)) {
             publish(FRAME_WATER_TEMP, frame_water_temp_to_value(celsius));
         } else {
@@ -118,10 +140,13 @@ int main(void) {
     while (true) {
         sleep_ms(5000);
         si1133_emulator_stats_t s = si1133_emulator_stats();
-        printf("station: %lu FORCE, %lu PARAM_SET, %lu reset, last frame %u | "
-               "lux %lu, uv %lu, water temp %lu, distance %lu (70000 = no data)\n",
-               (unsigned long)s.forces, (unsigned long)s.param_sets, (unsigned long)s.resets,
-               s.last_frame, (unsigned long)values[FRAME_LUX], (unsigned long)values[FRAME_UV],
+        printf("station: %lu writes, %lu reads, %lu FORCE, %lu PARAM_SET, %lu reset, last frame %u\n",
+               (unsigned long)s.writes, (unsigned long)s.reads, (unsigned long)s.forces,
+               (unsigned long)s.param_sets, (unsigned long)s.resets, s.last_frame);
+        printf("sensors: Si1133 %s (%s), VL53L1CX %s, DS18B20 %s\n",
+               si1133_found ? "ok" : "NOT FOUND", si1133_host_error(),
+               tof_found ? "ok" : "NOT FOUND", temp_found ? "ok" : "NOT FOUND");
+        printf("values: lux %lu, uv %lu, water temp %lu, distance %lu (70000 = no data)\n", (unsigned long)values[FRAME_LUX], (unsigned long)values[FRAME_UV],
                (unsigned long)values[FRAME_WATER_TEMP], (unsigned long)values[FRAME_WATER_DIST]);
     }
 }
