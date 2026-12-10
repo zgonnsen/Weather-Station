@@ -18,6 +18,7 @@ ported from an ESP32 to a Raspberry Pi Zero W.
 | [`sensor/`](sensor/) | Raspberry Pi Pico | Stands in for the station's Si1133 light sensor and sends water temperature (DS18B20), water level (VL53L1CX), lux and UV through the station's light and UV fields. |
 | [`receiver/`](receiver/) | Raspberry Pi Zero W + RFM9x 900 MHz | Receives and decodes the station's LoRa packets, then sends them to the web app. |
 | [`web/`](web/) | Pi Zero W (or any machine) | Stores readings in SQLite and serves the dashboard (forecast, Windy map, temperature, wind, rain, tide, station status). |
+| [`hardware/lora-carrier/`](hardware/lora-carrier/) | KiCad 8 PCB | Pi Zero W carrier board for the RFM95W breakout with an edge SMA, 915 MHz SAW filter and LNA for long range. |
 
 ## Radio settings
 
