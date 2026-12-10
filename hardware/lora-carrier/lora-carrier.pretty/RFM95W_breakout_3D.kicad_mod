@@ -1,0 +1,25 @@
+(footprint "RFM95W_breakout_3D"
+	(version 20240108)
+	(generator "pcbnew")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "3D-only placeholder: Adafruit RFM95W breakout plugged into J2 (origin = J2 pin 1). No pads; not in the BOM.")
+	(property "Reference" "BRK1"
+		(at 0 -2 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects (font (size 1 1) (thickness 0.15)))
+	)
+	(property "Value" "Adafruit RFM95W breakout (3D only)"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects (font (size 1 1) (thickness 0.15)))
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(model "${KIPRJMOD}/3dmodels/Adafruit_RFM95W_breakout.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+)

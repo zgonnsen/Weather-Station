@@ -51,6 +51,9 @@ for ref,libid,val,fpid,pn,dnp,desc in PARTS:
         n=NETLIST.get((ref,p.GetNumber()))
         if n: p.SetNet(net(n))
     f.SetFPID(pcbnew.LIB_ID(*fpid.split(':')))
+    import os
+    for m in f.Models():
+        m.m_Filename='${KIPRJMOD}/3dmodels/'+os.path.splitext(os.path.basename(m.m_Filename))[0]+'.step'
 def pad(ref,num):
     for p in FP[ref].Pads():
         if p.GetNumber()==num: 
@@ -98,6 +101,14 @@ place2('R3',(33.825,12.75),RT)
 place2('C8',(7.0,21.0),RT)
 for r in ('D1','C1','L1','C2','FL1','R1','C3','U1','C4','R2','L2','J4','FB1','C5','C6','C7','R3','C8','J2','J3'):
     print(r,[(p.GetNumber(),)+tuple(round(v,3) for v in pad(r,p.GetNumber())) for p in FP[r].Pads()][:4])
+# 3D only: the RFM95W breakout sitting in J2 (board-only footprint, not in the BOM)
+brk=pcbnew.FOOTPRINT(b); brk.SetReference('BRK1'); brk.SetValue('Adafruit RFM95W breakout (3D only)')
+brk.SetFPID(pcbnew.LIB_ID('lora-carrier','RFM95W_breakout_3D'))
+brk.SetBoardOnly(True); brk.SetExcludedFromBOM(True); brk.SetExcludedFromPosFiles(True)
+brk.Reference().SetVisible(False); brk.Value().SetVisible(False)
+brk.Reference().SetLayer(pcbnew.F_Fab); brk.Value().SetLayer(pcbnew.F_Fab)
+m3=pcbnew.FP_3DMODEL(); m3.m_Filename='${KIPRJMOD}/3dmodels/Adafruit_RFM95W_breakout.step'; brk.Add3DModel(m3)
+b.Add(brk); brk.SetPosition(P(*pad('J2','1')))
 # sanity: Pi header pin positions
 for n,(x,y) in {'1':(8.37,4.77),'2':(8.37,2.23),'3':(10.91,4.77),'40':(56.63,2.23)}.items():
     px,py=pad('J1',n); assert abs(px-x)<1e-3 and abs(py-y)<1e-3,(n,px,py)

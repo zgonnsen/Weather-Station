@@ -4,10 +4,26 @@ A 65 x 30 mm board the size of a Raspberry Pi Zero W v1.1 that stacks on the Pi'
 and carries an Adafruit RFM95W LoRa breakout plus a receive front end for long range.
 It is the receiver for the Rainman FT020T station at 915.8 MHz (`receiver/`).
 
-![board render](docs/board-render.png)
+![3D view](docs/3d-iso.png)
 
 Open `lora-carrier.kicad_pro` in KiCad 8 or newer. Schematic: [docs/lora-carrier-schematic.pdf](docs/lora-carrier-schematic.pdf).
 Gerbers and drill files for ordering are in [`fab/`](fab/) (2 layers, 1.6 mm FR4, 1 oz copper).
+
+## 3D view
+
+The 3D models live in [`3dmodels/`](3dmodels/) and every footprint points at them through `${KIPRJMOD}`,
+so **View > 3D Viewer** (Alt+3) in KiCad shows the full board without installing KiCad's 3D library.
+A simplified Adafruit RFM95W breakout is drawn plugged into J2 by `BRK1`, a 3D-only footprint
+(board only, not in the BOM). To hide it, open BRK1's properties, go to the 3D Models tab and untick Show.
+The SAW filter and breakout models are simple shapes made with CadQuery (`scripts/models.py`); the rest are KiCad library models.
+
+[`lora-carrier.step`](lora-carrier.step) is the whole board as a STEP file for enclosure design (FreeCAD, Fusion, etc.).
+
+| With the breakout | Top | Bottom |
+|---|---|---|
+| ![](docs/3d-iso-with-breakout.png) | ![](docs/3d-top.png) | ![](docs/3d-bottom.png) |
+
+Flat 2D layer render: [docs/board-render.png](docs/board-render.png).
 
 ## Status
 
