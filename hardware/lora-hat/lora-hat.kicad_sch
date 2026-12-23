@@ -1979,7 +1979,7 @@
 			)
 		)
 	)
-(symbol "Device:C"
+(symbol "Device:C_Polarized"
 		(pin_numbers hide)
 		(pin_names
 			(offset 0.254)
@@ -1996,7 +1996,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "C"
+		(property "Value" "C_Polarized"
 			(at 0.635 -2.54 0)
 			(effects
 				(font
@@ -2023,7 +2023,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Polarized capacitor"
 			(at 0 0 0)
 			(effects
 				(font
@@ -2041,7 +2041,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "C_*"
+		(property "ki_fp_filters" "CP_*"
 			(at 0 0 0)
 			(effects
 				(font
@@ -2050,13 +2050,12 @@
 				(hide yes)
 			)
 		)
-		(symbol "C_0_1"
-			(polyline
-				(pts
-					(xy -2.032 -0.762) (xy 2.032 -0.762)
-				)
+		(symbol "C_Polarized_0_1"
+			(rectangle
+				(start -2.286 0.508)
+				(end 2.286 1.016)
 				(stroke
-					(width 0.508)
+					(width 0)
 					(type default)
 				)
 				(fill
@@ -2065,18 +2064,41 @@
 			)
 			(polyline
 				(pts
-					(xy -2.032 0.762) (xy 2.032 0.762)
+					(xy -1.778 2.286) (xy -0.762 2.286)
 				)
 				(stroke
-					(width 0.508)
+					(width 0)
 					(type default)
 				)
 				(fill
 					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 2.794) (xy -1.27 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 2.286 -0.508)
+				(end -2.286 -1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
 				)
 			)
 		)
-		(symbol "C_1_1"
+		(symbol "C_Polarized_1_1"
 			(pin passive line
 				(at 0 3.81 270)
 				(length 2.794)
@@ -2953,10 +2975,10 @@
 )
 (symbol (lib_id "Device:R") (at 160.02 172.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8273bf95-7db8-50b6-8b38-97be7a0e8449")
 (property "Reference" "R1" (at 162.56 171.45 0) (effects (font (size 1.27 1.27)) (justify left)))
-(property "Value" "470R" (at 162.56 173.99 0) (effects (font (size 1.27 1.27)) (justify left)))
-(property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 160.02 172.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "470R 1/4 W" (at 162.56 173.99 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal" (at 160.02 172.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 160.02 172.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Description" "LED current limit, about 3 mA from 3.3 V" (at 160.02 172.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Through-hole 1/4 W axial resistor, 0.4 in lead spacing. LED current limit, about 3 mA from 3.3 V" (at 160.02 172.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "630de64d-8d6d-5c27-8da7-02c4db4be78d"))
 (pin "2" (uuid "4f6e2021-4192-5ea0-b87a-97ebd9df5ef0"))
 (instances (project "lora-hat" (path "/0a7d61ac-8fc3-51aa-9967-b23997324af5" (reference "R1") (unit 1))))
@@ -2967,10 +2989,10 @@
 (label "LED_A" (at 160.02 179.07 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8781c041-1831-55c0-8e4f-221328e65c82"))
 (symbol (lib_id "Device:LED") (at 185.42 172.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "294ae57d-30f9-5084-b34a-38eb97dcb0bf")
 (property "Reference" "D1" (at 185.42 168.91 0) (effects (font (size 1.27 1.27))))
-(property "Value" "Green (RX)" (at 185.42 166.37 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "LED_SMD:LED_0805_2012Metric" (at 185.42 172.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "Green 5 mm (RX)" (at 185.42 166.37 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "LED_THT:LED_D5.0mm" (at 185.42 172.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 185.42 172.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Description" "Lights when a LoRa packet is received (GPIO27)" (at 185.42 172.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Through-hole green LED, 0.1 in lead spacing (a 3 mm LED fits the same holes). Flat side / short lead = cathode = square pad. Lights when a LoRa packet is received (GPIO27)" (at 185.42 172.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "e7587bd1-1cc4-5b12-b050-c6e06470c44c"))
 (pin "2" (uuid "21a0b23e-86d3-5c8b-9eff-9627d230a195"))
 (instances (project "lora-hat" (path "/0a7d61ac-8fc3-51aa-9967-b23997324af5" (reference "D1") (unit 1))))
@@ -2987,12 +3009,12 @@
 )
 (wire (pts (xy 189.23 172.72) (xy 191.77 172.72)) (stroke (width 0) (type default)) (uuid "27c39317-2315-5a9b-aa9b-5e58257d604a"))
 (label "LED_A" (at 191.77 172.72 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "fb552878-660c-5a2b-bf2b-d71dcc4becee"))
-(symbol (lib_id "Device:C") (at 185.42 76.20 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c01022b4-b470-5980-81bc-b8950a146e56")
+(symbol (lib_id "Device:C_Polarized") (at 185.42 76.20 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c01022b4-b470-5980-81bc-b8950a146e56")
 (property "Reference" "C1" (at 187.96 74.93 0) (effects (font (size 1.27 1.27)) (justify left)))
-(property "Value" "10uF" (at 187.96 77.47 0) (effects (font (size 1.27 1.27)) (justify left)))
-(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 185.42 76.20 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "10uF 16V" (at 187.96 77.47 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Capacitor_THT:CP_Radial_D4.0mm_P1.50mm" (at 185.42 76.20 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 185.42 76.20 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Description" "Radio supply bulk at J2" (at 185.42 76.20 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Through-hole electrolytic, 4 mm dia, 1.5 mm lead spacing (a 5 mm cap with 2 mm leads also fits). Square pad = +. Radio supply bulk at J2" (at 185.42 76.20 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "87c5be8c-c849-585c-8ec2-f6d1280c628e"))
 (pin "2" (uuid "6a2aa90b-2d4c-5b23-a293-241267cb97fd"))
 (instances (project "lora-hat" (path "/0a7d61ac-8fc3-51aa-9967-b23997324af5" (reference "C1") (unit 1))))
