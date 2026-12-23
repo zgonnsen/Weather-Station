@@ -48,7 +48,11 @@ packet arrives; use `--led-gpio 0` to turn that off. EN on the breakout is left 
 * J1 (2x20 socket) goes on the **bottom** so the HAT plugs onto the Pi's header. Use 11 mm M2.5 standoffs.
 * J2 (1x9) and J5 (1x5) sockets go on top, 25.4 mm (1.0 in) apart, pin 1 of each on the left, matching the two rows on the
   breakout (dimensions from Adafruit's Eagle board). Solder male headers on both rows of the breakout, components up.
-  The breakout's u.FL ends up next to J4, so the jumper can be short. The breakout covers C1, which is fine.
+  The breakout's u.FL ends up next to J4, so the jumper can be short. 
+* R1, D1 and C1 are through-hole:
+  * R1: 470 ohm 1/4 W axial resistor, 0.4 in (10.16 mm) hole spacing.
+  * D1: green 5 mm LED, 0.1 in lead spacing (a 3 mm LED fits the same holes). Short lead / flat side = cathode = square pad, toward the board edge.
+  * C1: 10 uF 16 V electrolytic, 4 mm dia, 1.5 mm lead spacing (a 5 mm / 2 mm-spacing cap also fits). Long lead (+) in the square pad. It sits left of the breakout, so its height doesn't matter.
 * This HAT has no ID EEPROM. The Pi does not need one for SPI and GPIO.
 
 ## 3D view

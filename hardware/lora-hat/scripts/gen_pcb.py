@@ -82,9 +82,9 @@ place('J2',0,0,90,anchor=('1',JX,JY))
 place('J5',0,0,90,anchor=('1',JX,JY-25.4))   # breakout's second row, 25.4 mm (1.0 in) from the first
 place('J3',65-2.1,YL,0)
 place('J4',0,0,180,anchor=('1',40.05,YL))
-place2('R1',(36.0,10.0),RT)
-place2('D1',(41.9,10.0),LT)   # pad 1 = cathode on the right
-place2('C1',(7.0,42.0),RT)
+place2('R1',(40.0,10.0),RT)
+place2('D1',(56.04,10.0),LT)   # pad 1 = cathode (square) on the right
+place2('C1',(4.5,40.25),DN)   # + pad on top, clear of the breakout
 # 3D only: the RFM95W breakout sitting in J2 (board-only footprint, not in the BOM)
 brk=pcbnew.FOOTPRINT(b); brk.SetReference('BRK1'); brk.SetValue('Adafruit RFM95W breakout (3D only)')
 brk.SetFPID(pcbnew.LIB_ID('lora-hat','RFM95W_breakout_3D'))
@@ -113,7 +113,7 @@ trk('/RX_LED',[(px,py),(px,10.0),pad('R1','1')],0.3)
 trk('/LED_A',[pad('R1','2'),pad('D1','2')],0.3)
 # +5V: Pi pins 2/4 -> left edge -> breakout VIN
 trk('+5V',[pad('J1','4'),pad('J1','2'),(6.0,2.23),(6.0,JY-2.0),pad('J2','1')],0.6)
-trk('+5V',[(6.0,42.0),pad('C1','1')],0.6)
+trk('+5V',[(6.0,40.25),pad('C1','1')],0.6)
 # SPI / control: verticals on B.Cu, horizontal lanes on F.Cu
 sig=[('/LORA_DIO0','15',None,12.5,'4'),('/SPI_MOSI','19',None,13.5,'7'),('/LORA_RST','22',32.5,14.5,'9'),
      ('/SPI_MISO','21',None,15.5,'6'),('/SPI_SCK','23',None,16.5,'5'),('/LORA_CS','26',37.58,17.5,'8')]
@@ -189,7 +189,7 @@ def ok(x,y,r=0.3,cl=0.3,gnd_ok=False):
             _,ax,ay,bx,by,hw,n=o
             if dseg(x,y,ax,ay,bx,by)<hw+r+cl: return False
     return True
-TEXTS_BOX=[(15.08,19.9,12.0,1.0),(20.2,41.3,19.0,1.2),(32.5,54.6,30.0,1.0),(59.3,33.0,3.0,1.2),(40.0,24.6,12,1.0),(38.5,12.6,6,1.2)]
+TEXTS_BOX=[(15.08,19.9,12.0,1.0),(20.2,41.3,19.0,1.2),(32.5,54.6,30.0,1.0),(59.3,33.0,3.0,1.2),(40.0,24.6,12,1.0),(54.77,14.2,6,1.2)]
 collect()
 for (tx,ty,tw,th) in TEXTS_BOX:
     obst.append(('box',tx-tw/2,ty-th/2,tx+tw/2,ty+th/2,'TEXT',False))
@@ -200,7 +200,7 @@ def gv(x,y,gnd_ok=False):
         c=v.GetPosition(); obst.append(('circ',x,y,0.3,'GND')); return True
     return False
 # vias inside the GND pads of the RF parts (SMA, SAW, LNA tab, u.FL, shunt parts)
-for ref in ('J3','J4','D1','C1'):
+for ref in ('J3','J4'):
     for p in FP[ref].Pads():
         if p.GetNetname()!='GND': continue
         x,y=pcbnew.ToMM(p.GetPosition().x)-OX,pcbnew.ToMM(p.GetPosition().y)-OY
@@ -238,7 +238,7 @@ for i in range(5):
 txt('Adafruit RFM95W breakout',20.2,41.3,0.8)
 txt('ANT',59.3,33.0,1.0)
 txt('u.FL to RFM95W',40.0,24.6,0.8)
-txt('RX',38.5,12.6,1.0)
+txt('RX',54.77,14.2,1.0)
 txt('Pi 4B LoRa HAT 915 MHz rev A',32.5,54.6,0.8)
 txt('Pi 4B LoRa HAT rev A',30,30,1.2,pcbnew.B_SilkS)
 # small parts: reference designators on the Fab layer (no room on silk in the RF section)
