@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "lora-hat")(type "KiCad")(uri "${KIPRJMOD}/lora-hat.pretty")(options "")(descr "Project footprints (3D-only RFM95W breakout)"))
+)
