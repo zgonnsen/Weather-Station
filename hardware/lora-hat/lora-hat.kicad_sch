@@ -170,6 +170,232 @@
 			)
 		)
 	)
+(symbol "Connector_Generic:Conn_01x05"
+		(pin_names
+			(offset 1.016) hide)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 7.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x05"
+			(at 0 -7.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Conn_01x05_1_1"
+			(rectangle
+				(start -1.27 -4.953)
+				(end 0 -5.207)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 2.667)
+				(end 0 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 5.207)
+				(end 0 4.953)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 6.35)
+				(end 1.27 -6.35)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin passive line
+				(at -5.08 5.08 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -5.08 0)
+				(length 3.81)
+				(name "Pin_5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
 (symbol "Connector_Generic:Conn_01x09"
 		(pin_names
 			(offset 1.016) hide)
@@ -2663,6 +2889,24 @@
 (instances (project "lora-hat" (path "/0a7d61ac-8fc3-51aa-9967-b23997324af5" (reference "J2") (unit 1))))
 )
 (no_connect (at 157.48 81.28) (uuid "7aef0f98-0931-5bac-bf60-cd1da09c2532"))
+(symbol (lib_id "Connector_Generic:Conn_01x05") (at 162.56 116.84 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "47a3dbc4-fcb4-5a57-ace5-cf468f8aa15e")
+(property "Reference" "J5" (at 166.37 115.57 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "RFM95W G1-G5" (at 166.37 118.11 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x05_P2.54mm_Vertical" (at 162.56 116.84 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 162.56 116.84 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Adafruit RFM95W 5-pin row on the antenna edge: G1 G2 G3 G4 G5 (DIO1-DIO5). Holds the breakout level; not wired." (at 162.56 116.84 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "853457b6-4214-55d2-b375-8fc12e334471"))
+(pin "2" (uuid "e8a3fc0a-6b04-5af5-a455-a9745297a3b2"))
+(pin "3" (uuid "30727842-54aa-549f-a639-103d4c437698"))
+(pin "4" (uuid "47aa2151-9b19-5422-b164-012fbff1a06b"))
+(pin "5" (uuid "c1d969e2-8e3d-5518-86ae-77cf8be5826d"))
+(instances (project "lora-hat" (path "/0a7d61ac-8fc3-51aa-9967-b23997324af5" (reference "J5") (unit 1))))
+)
+(no_connect (at 157.48 111.76) (uuid "778f2e6b-125f-5d32-9596-e0e242ebe009"))
+(no_connect (at 157.48 114.30) (uuid "448ed5a0-81ec-5b76-b064-7af798ab04d7"))
+(no_connect (at 157.48 116.84) (uuid "744973ed-9eb6-5226-aeed-550eeed22a54"))
+(no_connect (at 157.48 119.38) (uuid "7697b171-8ea2-54cd-a0a0-eb469f4c7c04"))
+(no_connect (at 157.48 121.92) (uuid "3511ffbb-8371-59bb-9397-9bfaade546e2"))
 (symbol (lib_id "Connector:Conn_Coaxial") (at 50.80 172.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "973bd39d-bb0d-55d1-a057-4c8cb718fd39")
 (property "Reference" "J3" (at 50.80 166.37 0) (effects (font (size 1.27 1.27))))
 (property "Value" "SMA edge" (at 50.80 163.83 0) (effects (font (size 1.27 1.27))))
@@ -2934,7 +3178,7 @@
 )
 (text "Pi pin functions:\n 1 3V3\n 3 GPIO2/SDA\n 5 GPIO3/SCL\n 7 GPIO4\n 9 GND\n11 GPIO17\n13 GPIO27\n15 GPIO22\n17 3V3\n19 GPIO10/MOSI\n21 GPIO9/MISO\n23 GPIO11/SCLK\n25 GND\n27 ID_SD\n29 GPIO5\n31 GPIO6\n33 GPIO13\n35 GPIO19\n37 GPIO26\n39 GND" (exclude_from_sim no) (at 12.70 40.64 0) (effects (font (size 1.0 1.0)) (justify left top)) (uuid "04f60aff-3273-55c3-87ef-4ed0328fed85"))
 (text "\n 2 5V\n 4 5V\n 6 GND\n 8 GPIO14/TXD\n10 GPIO15/RXD\n12 GPIO18\n14 GND\n16 GPIO23\n18 GPIO24\n20 GND\n22 GPIO25\n24 GPIO8/CE0\n26 GPIO7/CE1\n28 ID_SC\n30 GND\n32 GPIO12\n34 GND\n36 GPIO16\n38 GPIO20\n40 GPIO21" (exclude_from_sim no) (at 27.94 40.64 0) (effects (font (size 1.0 1.0)) (justify left top)) (uuid "69447f91-5476-5664-a3d6-99648732a5bf"))
-(text "Raspberry Pi 4B LoRa HAT, 915 MHz, rev A (65 x 56 mm, KiCad Raspberry Pi HAT outline)\nRadio: Adafruit RFM95W breakout (SX1276) on J2, powered from 5 V (it has its own 3.3 V regulator and level shifting).\nPins match receiver/receiver_service.py: CS = CE1 (GPIO7, pin 26), RESET = GPIO25 (pin 22).\nDIO0 (G0) goes to GPIO22 (pin 15), the same pin Adafruit's RFM9x bonnet uses; the CircuitPython driver does not need it.\nRX LED D1 on GPIO27 (pin 13): the receiver service turns it on for a moment after each received packet.\n\nAntenna: edge SMA J3 -> 50 ohm grounded coplanar waveguide (1.2 mm track, 0.2 mm gap, 1.6 mm 2-layer FR4) -> u.FL J4\n-> short u.FL to u.FL jumper -> u.FL on the RFM95W breakout. No amplifier or filter." (exclude_from_sim no) (at 215.90 40.64 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "9a3dd339-6562-5f32-b261-1d894b87664f"))
+(text "Raspberry Pi 4B LoRa HAT, 915 MHz, rev A (65 x 56 mm, KiCad Raspberry Pi HAT outline)\nRadio: Adafruit RFM95W breakout (SX1276) on J2, powered from 5 V (it has its own 3.3 V regulator and level shifting).\nJ5 is the breakout's second row (G1-G5 = DIO1-DIO5). It only supports the board; those pins are not connected.\nPins match receiver/receiver_service.py: CS = CE1 (GPIO7, pin 26), RESET = GPIO25 (pin 22).\nDIO0 (G0) goes to GPIO22 (pin 15), the same pin Adafruit's RFM9x bonnet uses; the CircuitPython driver does not need it.\nRX LED D1 on GPIO27 (pin 13): the receiver service turns it on for a moment after each received packet.\n\nAntenna: edge SMA J3 -> 50 ohm grounded coplanar waveguide (1.2 mm track, 0.2 mm gap, 1.6 mm 2-layer FR4) -> u.FL J4\n-> short u.FL to u.FL jumper -> u.FL on the RFM95W breakout. No amplifier or filter." (exclude_from_sim no) (at 215.90 40.64 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "9a3dd339-6562-5f32-b261-1d894b87664f"))
 (text "Antenna connection (50 ohm)" (exclude_from_sim no) (at 40.64 152.40 0) (effects (font (size 2.0 2.0)) (justify left top)) (uuid "a4ff5557-a8bd-5cb2-ae81-3edde2bbb53d"))
 (text "Receive LED" (exclude_from_sim no) (at 149.86 152.40 0) (effects (font (size 2.0 2.0)) (justify left top)) (uuid "38746dbb-3fbf-50a0-a5ec-76ed3487cdea"))
 (text "Raspberry Pi 40-pin header" (exclude_from_sim no) (at 45.72 33.02 0) (effects (font (size 2.0 2.0)) (justify left top)) (uuid "d835aea2-284c-5e59-a574-80b5567a215e"))

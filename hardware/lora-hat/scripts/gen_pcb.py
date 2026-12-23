@@ -79,6 +79,7 @@ def place2(ref,p1,d):
 UP,DN,LT,RT=(0,-1),(0,1),(-1,0),(1,0)
 JX,JY=10.0,47.0   # J2 pin 1
 place('J2',0,0,90,anchor=('1',JX,JY))
+place('J5',0,0,90,anchor=('1',JX,JY-25.4))   # breakout's second row, 25.4 mm (1.0 in) from the first
 place('J3',65-2.1,YL,0)
 place('J4',0,0,180,anchor=('1',40.05,YL))
 place2('R1',(36.0,10.0),RT)
@@ -95,7 +96,7 @@ b.Add(brk); brk.SetPosition(P(*pad('J2','1')))
 # sanity: Pi header pin positions
 for n,(x,y) in {'1':(8.37,4.77),'2':(8.37,2.23),'3':(10.91,4.77),'40':(56.63,2.23)}.items():
     px,py=pad('J1',n); assert abs(px-x)<1e-3 and abs(py-y)<1e-3,(n,px,py)
-print('J2 pads',[pad('J2',str(i)) for i in (1,9)])
+print('J2 pads',[pad('J2',str(i)) for i in (1,9)],'J5',[pad('J5',str(i)) for i in (1,5)])
 # ---- tracks
 def trk(netname,pts,w=0.25,layer=pcbnew.F_Cu):
     for a,c in zip(pts,pts[1:]):
@@ -123,8 +124,14 @@ for n,pin,esc,lane,dpin in sig:
     else:
         up=[(sx,sy),(esc,sy+1.27),(esc,lane)]; vx=esc
     trk(n,up,0.25,B); via(n,vx,lane)
-    trk(n,[(vx,lane),(dx,lane)],0.25,F); via(n,dx,lane)
-    trk(n,[(dx,lane),(dx,dy)],0.25,B)
+    if n in ('/LORA_DIO0','/SPI_SCK'):
+        # these drops pass J5's row: go down between its pads, then step back over
+        jx=dx-1.27; y5=JY-25.4
+        trk(n,[(vx,lane),(jx,lane)],0.25,F); via(n,jx,lane)
+        trk(n,[(jx,lane),(jx,y5+2.2),(dx,y5+3.47),(dx,dy)],0.25,B)
+    else:
+        trk(n,[(vx,lane),(dx,lane)],0.25,F); via(n,dx,lane)
+        trk(n,[(dx,lane),(dx,dy)],0.25,B)
 # ---- ground pours, both layers
 def zone(layer,pri=0):
     z=pcbnew.ZONE(b); z.SetLayer(layer); z.SetNet(net('GND'))
@@ -182,7 +189,7 @@ def ok(x,y,r=0.3,cl=0.3,gnd_ok=False):
             _,ax,ay,bx,by,hw,n=o
             if dseg(x,y,ax,ay,bx,by)<hw+r+cl: return False
     return True
-TEXTS_BOX=[(20.2,41.3,19.0,1.2),(32.5,54.6,30.0,1.0),(59.3,33.0,3.0,1.2),(40.0,24.6,12,1.0),(38.5,12.6,6,1.2)]
+TEXTS_BOX=[(15.08,19.9,12.0,1.0),(20.2,41.3,19.0,1.2),(32.5,54.6,30.0,1.0),(59.3,33.0,3.0,1.2),(40.0,24.6,12,1.0),(38.5,12.6,6,1.2)]
 collect()
 for (tx,ty,tw,th) in TEXTS_BOX:
     obst.append(('box',tx-tw/2,ty-th/2,tx+tw/2,ty+th/2,'TEXT',False))
@@ -226,6 +233,8 @@ def txt(s,x,y,size=1.0,layer=pcbnew.F_SilkS,ang=0,just=None):
 names=['VIN','GND','EN','G0','SCK','MISO','MOSI','CS','RST']
 for i,nm in enumerate(names):
     x,y=pad('J2',str(i+1)); txt(nm,x,y-(2.2 if i%2==0 else 3.3),0.8)
+for i in range(5):
+    x,y=pad('J5',str(i+1)); txt('G%d'%(i+1),x,y-2.0,0.8)
 txt('Adafruit RFM95W breakout',20.2,41.3,0.8)
 txt('ANT',59.3,33.0,1.0)
 txt('u.FL to RFM95W',40.0,24.6,0.8)

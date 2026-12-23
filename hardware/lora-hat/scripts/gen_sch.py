@@ -5,7 +5,7 @@ PROJ='lora-hat'
 NS=uuid.UUID('3c9e2f10-8d4b-4b7e-9a51-2f6d7c8e9a01')
 def U(*k): return str(uuid.uuid5(NS,'/'.join(map(str,k))))
 ROOT=U('root')
-POS={'J1':(63.5,88.9),'J2':(162.56,86.36),'C1':(185.42,76.2),
+POS={'J1':(63.5,88.9),'J2':(162.56,86.36),'C1':(185.42,76.2),'J5':(162.56,116.84),
  'J3':(50.8,172.72),'J4':(101.6,172.72),'R1':(160.02,172.72),'D1':(185.42,172.72),
  'H1':(30.48,241.3),'H2':(45.72,241.3),'H3':(60.96,241.3),'H4':(76.2,241.3)}
 out=[]; libs=set(); pwr_i=[0]
@@ -62,7 +62,7 @@ def text(t,x,y,k,size=1.27):
     t=t.replace('"','\\"').replace('\n','\\n')
     out.append('(text "%s" (exclude_from_sim no) (at %.2f %.2f 0) (effects (font (size %s %s)) (justify left top)) (uuid "%s"))'%(t,x,y,size,size,U('t',k)))
 
-FIELD.update({'J1':((1.27,-29.21,None),(1.27,-26.67,None)),'J2':((3.81,-1.27,'left'),(3.81,1.27,'left')),
+FIELD.update({'J1':((1.27,-29.21,None),(1.27,-26.67,None)),'J2':((3.81,-1.27,'left'),(3.81,1.27,'left')),'J5':((3.81,-1.27,'left'),(3.81,1.27,'left')),
  'J3':((0,-6.35,None),(0,-8.89,None)),'J4':((0,-6.35,None),(0,-8.89,None)),'D1':((0,-3.81,None),(0,-6.35,None)),
  'FL1':((0,-8.89,None),(0,-11.43,None)),'U1':((0,-6.35,None),(0,-8.89,None))})
 for h in ('H1','H2','H3','H4'): FIELD[h]=((0,-5.08,None),(0,-2.54,None))
@@ -130,6 +130,7 @@ text('Pi pin functions:\n'+'\n'.join('%2d %s'%(i,__import__('design').PI_GPIO[i]
 text('\n'+'\n'.join('%2d %s'%(i,__import__('design').PI_GPIO[i]) for i in range(2,41,2)),27.94,40.64,'pif2',1.0)
 NOTES="""Raspberry Pi 4B LoRa HAT, 915 MHz, rev A (65 x 56 mm, KiCad Raspberry Pi HAT outline)
 Radio: Adafruit RFM95W breakout (SX1276) on J2, powered from 5 V (it has its own 3.3 V regulator and level shifting).
+J5 is the breakout's second row (G1-G5 = DIO1-DIO5). It only supports the board; those pins are not connected.
 Pins match receiver/receiver_service.py: CS = CE1 (GPIO7, pin 26), RESET = GPIO25 (pin 22).
 DIO0 (G0) goes to GPIO22 (pin 15), the same pin Adafruit's RFM9x bonnet uses; the CircuitPython driver does not need it.
 RX LED D1 on GPIO27 (pin 13): the receiver service turns it on for a moment after each received packet.

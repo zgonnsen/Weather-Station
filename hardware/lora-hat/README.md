@@ -1,7 +1,7 @@
 # Raspberry Pi 4B LoRa HAT (915 MHz)
 
 A full-size Raspberry Pi HAT (65 x 56 mm, KiCad's Pi HAT outline with the camera and display cut-outs)
-for the Pi 4B. It carries the Adafruit RFM95W breakout (product 3072), an edge SMA for an external antenna,
+for the Pi 4B. It carries the Adafruit RFM95W breakout (product 3072) on two sockets that match both of its pin rows, an edge SMA for an external antenna,
 and a green RX LED. There is no amplifier or filter: the antenna goes straight to the breakout.
 
 ![3D view](docs/3d-iso.png)
@@ -29,6 +29,7 @@ Gerbers and drill files for ordering are in [`fab/`](fab/) (2 layers, 1.6 mm FR4
 | Reset | 22 | GPIO25 | J2 RST |
 | DIO0 / IRQ | 15 | GPIO22 | J2 G0 |
 | RX LED | 13 | GPIO27 | R1 470 ohm -> green LED D1 -> GND |
+| G1-G5 (DIO1-DIO5) | | | J5, not connected (holds the breakout level) |
 
 CS and RESET match `receiver/receiver_service.py`. The receiver service flashes the LED (GPIO27) for 0.3 s each time a
 packet arrives; use `--led-gpio 0` to turn that off. EN on the breakout is left open (it has a pull-up).
@@ -45,7 +46,9 @@ packet arrives; use `--led-gpio 0` to turn that off. EN on the breakout is left 
 ## Assembly
 
 * J1 (2x20 socket) goes on the **bottom** so the HAT plugs onto the Pi's header. Use 11 mm M2.5 standoffs.
-* J2 (1x9 socket) goes on top. Solder the breakout's header so the breakout lies over the HAT (it covers C1, which is fine).
+* J2 (1x9) and J5 (1x5) sockets go on top, 25.4 mm (1.0 in) apart, pin 1 of each on the left, matching the two rows on the
+  breakout (dimensions from Adafruit's Eagle board). Solder male headers on both rows of the breakout, components up.
+  The breakout's u.FL ends up next to J4, so the jumper can be short. The breakout covers C1, which is fine.
 * This HAT has no ID EEPROM. The Pi does not need one for SPI and GPIO.
 
 ## 3D view
